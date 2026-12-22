@@ -10,6 +10,7 @@
 
   const CLOTH = "M100 165C82 200 52 262 22 300q20 14 39-2 19 20 39 2 20 18 39-2 19 16 39 2C148 262 118 200 100 165z";
   const DEFAULT_WIND = 10;
+  const GALE_WIND = 40;
 
   const template = document.createElement("template");
   template.innerHTML = `
@@ -41,6 +42,10 @@
       :host([wet]) .drip:nth-child(3) { animation-delay: .4s; }
       :host([wet]) .drip:nth-child(4) { animation-delay: 1.3s; }
 
+      /* Too windy: the happy face gives way to a dizzy one. */
+      .dizzy, .gale .happy { display: none; }
+      .gale .dizzy { display: inline; }
+
       @keyframes swing { from { transform: rotate(calc(-1 * var(--sway))); } to { transform: rotate(var(--sway)); } }
       @keyframes drip { 0% { opacity: 0; transform: scale(.4); } 35% { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(95px); } }
       @media (prefers-reduced-motion: reduce) { svg, :host([wet]) .drip { animation: none; } * { transition: none !important; } }
@@ -58,8 +63,14 @@
       <circle class="head" cx="100" cy="135" r="52" fill="var(--cloth)"/>
       <path d="M68 184q32 14 64 0" stroke="var(--ribbon)" stroke-width="12" stroke-linecap="round" fill="none"/>
       <path d="m104 191 26 30M100 191l-9 36" stroke="var(--ribbon)" stroke-width="8" stroke-linecap="round"/>
-      <g fill="#10254a"><circle cx="81" cy="134" r="5.5"/><circle cx="119" cy="134" r="5.5"/></g>
-      <path d="M89 149q11 11 22 0" stroke="#10254a" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g class="happy">
+        <g fill="#10254a"><circle cx="81" cy="134" r="5.5"/><circle cx="119" cy="134" r="5.5"/></g>
+        <path d="M89 149q11 11 22 0" stroke="#10254a" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </g>
+      <g class="dizzy" stroke="#10254a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="m76 128 10 6-10 6M124 128l-10 6 10 6"/>
+        <path d="m89 159 11-10 11 10"/>
+      </g>
       <g fill="#ffb3a1"><circle cx="69" cy="147" r="7"/><circle cx="131" cy="147" r="7"/></g>
       <g>
         ${[[54, 308], [84, 310], [116, 310], [146, 308]].map(([x, y]) => `<path class="drip" d="M${x} ${y}q-5 7-5 10a5 5 0 0 0 10 0q0-3-5-10z"/>`).join("")}
@@ -96,8 +107,10 @@
 
     // Calm air barely moves the doll; strong wind swings it wide and fast.
     #swing() {
-      const { style } = this.shadowRoot.querySelector("svg");
-      style.setProperty("--sway", `${Math.min(9, 2 + this.wind * 0.2).toFixed(1)}deg`);
+      const svg = this.shadowRoot.querySelector("svg");
+      const { style } = svg;
+      svg.classList.toggle("gale", this.wind >= GALE_WIND);
+      style.setProperty("--sway", `${Math.min(35, 2 + this.wind * 0.66).toFixed(1)}deg`);
       style.setProperty("--pace", `${Math.max(1.8, 5.5 - this.wind * 0.1).toFixed(1)}s`);
     }
   }

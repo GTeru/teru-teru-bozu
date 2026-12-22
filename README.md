@@ -27,7 +27,7 @@ Or copy `teru-teru-bozu.js` into your site and point the `src` at your copy:
 
 | Attribute | Default | What it does |
 |---|---|---|
-| `wind` | `10` | Wind speed in km/h. More wind means a wider, faster swing. |
+| `wind` | `10` | Wind speed in km/h. More wind means a wider, faster swing. From 40 km/h the doll gets dizzy: `> <` eyes and a frown. |
 | `wet` | off | Soaks the doll: the cloth clings and drips. |
 
 Both are also properties:
