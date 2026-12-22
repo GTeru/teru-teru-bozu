@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>teru-teru-bozu</title>
+  <meta name="description" content="A Japanese good-weather doll as a web component.">
+  <script src="teru-teru-bozu.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100svh; background: #93d3f8; color: #10254a; font: 1.125rem/1.5 system-ui, sans-serif; transition: background-color .8s; }
+    body:has(#wet:checked) { background: #a3b8c9; }
+    main { display: grid; grid-template-columns: 16rem minmax(0, 28rem); justify-content: center; gap: 2rem 6rem; padding: 0 1.5rem 3rem; }
+    .panel { padding-top: 5rem; }
+    h1 { font-size: 2.25rem; line-height: 1.1; }
+    h1 + p { margin: .75rem 0 2rem; }
+    label { display: flex; align-items: center; gap: .75rem; padding: .5rem 0; font-weight: 600; }
+    label span { width: 9.5rem; }
+    input[type="range"] { flex: 1; min-width: 0; }
+    input { accent-color: #10254a; }
+    input[type="checkbox"] { width: 1.25rem; height: 1.25rem; }
+    pre { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: .6rem; background: #10254a; color: #eaf2ff; font-size: .9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 48rem) { main { grid-template-columns: minmax(0, 28rem); } .panel { padding-top: 0; } teru-teru-bozu { width: 11rem; margin: auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <teru-teru-bozu></teru-teru-bozu>
+    <div class="panel">
+      <h1>teru-teru-bozu</h1>
+      <p>The doll hung in Japan to ask for good weather, as a web component.</p>
+      <label><span>Rain</span><input id="wet" type="checkbox"></label>
+      <label><span>Wind, <output id="speed">10</output> km/h</span><input id="wind" type="range" min="0" max="50" value="10"></label>
+      <label><span>Ribbon</span><input id="ribbon" type="color" value="#e2452b"></label>
+      <pre id="code"></pre>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const doll = document.querySelector("teru-teru-bozu");
+    function update() {
+      doll.wet = $("wet").checked;
+      doll.wind = $("wind").value;
+      const color = $("ribbon").value;
+      const custom = color !== "#e2452b";
+      for (const name of ["--bozu-ribbon", "--bozu-wet-ribbon"]) custom ? doll.style.setProperty(name, color) : doll.style.removeProperty(name);
+      $("speed").textContent = doll.wind;
+      $("code").textContent = `<script src="teru-teru-bozu.js"><\/script>\n\n<teru-teru-bozu wind="${doll.wind}"${doll.wet ? " wet" : ""}${custom ? `\n  style="--bozu-ribbon: ${color}; --bozu-wet-ribbon: ${color}"` : ""}></teru-teru-bozu>`;
+    }
+    addEventListener("input", update);
+    update();
+  </script>
+</body>
+</html>
