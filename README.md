@@ -2,17 +2,25 @@
 
 A [teru teru bozu](https://en.wikipedia.org/wiki/Teru_teru_b%C5%8Dzu), the doll hung in Japan to ask for good weather, as a web component. It swings in the wind and gets soaked in the rain.
 
-One file, no dependencies, no build step. Open `index.html` to try it.
+**[Try it in your browser](https://gteru.github.io/teru-teru-bozu/)**
+
+One file, no dependencies, no build step. To try it locally, open `index.html`.
 
 ## Use it
 
-Copy `teru-teru-bozu.js` into your site, then:
+Load it from [jsDelivr](https://www.jsdelivr.com/), with nothing to download:
 
 ```html
-<script src="teru-teru-bozu.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/GTeru/teru-teru-bozu/teru-teru-bozu.js"></script>
 
 <teru-teru-bozu></teru-teru-bozu>
 <teru-teru-bozu wind="30" wet></teru-teru-bozu>
+```
+
+Or copy `teru-teru-bozu.js` into your site and point the `src` at your copy:
+
+```html
+<script src="teru-teru-bozu.js"></script>
 ```
 
 ## Attributes
