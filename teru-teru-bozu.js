@@ -24,7 +24,6 @@
         transform-origin: 50% 0;
         animation: swing var(--pace) ease-in-out infinite alternate;
       }
-      :host(:hover) svg { animation-duration: 1.4s; }
       circle, path { transition: fill .8s, stroke .8s; }
       .skirt { transform-origin: 100px 165px; transition: transform 1.2s ease-out; }
       .soak { opacity: var(--soak); transition: opacity 1.2s; }
