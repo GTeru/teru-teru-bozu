@@ -4,6 +4,7 @@
  *
  *   <script src="teru-teru-bozu.js"></script>
  *   <teru-teru-bozu wind="12" wet></teru-teru-bozu>
+ *   <teru-teru-bozu snowy></teru-teru-bozu>
  */
 (() => {
   if (customElements.get("teru-teru-bozu")) return;
@@ -46,6 +47,10 @@
       .dizzy, .gale .happy { display: none; }
       .gale .dizzy { display: inline; }
 
+      /* Snowy: a cap slowly piles up on the head, and melts faster than it fell. */
+      .snow { opacity: 0; transform: scale(.7, 0); transform-origin: 100px 100px; transition: transform 1.5s ease-in, opacity 1.5s; }
+      :host([snowy]) .snow { opacity: 1; transform: none; transition: transform 6s ease-out, opacity 1s; }
+
       @keyframes swing { from { transform: rotate(calc(-1 * var(--sway))); } to { transform: rotate(var(--sway)); } }
       @keyframes drip { 0% { opacity: 0; transform: scale(.4); } 35% { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(95px); } }
       @media (prefers-reduced-motion: reduce) { svg, :host([wet]) .drip { animation: none; } * { transition: none !important; } }
@@ -71,6 +76,7 @@
         <path d="m76 128 10 6-10 6M124 128l-10 6 10 6"/>
         <path d="m89 159 11-10 11 10"/>
       </g>
+      <path class="snow" d="M54 111C56 84 78 72 100 73c23-1 44 12 46 38q-8 8-17 0-9-10-20-3-11 8-22 0-12-8-19 2-7 7-14 1z" fill="var(--bozu-snow, #f4f9ff)" stroke="#b9cbe0" stroke-width="2.5" stroke-linejoin="round"/>
       <g fill="#ffb3a1"><circle cx="69" cy="147" r="7"/><circle cx="131" cy="147" r="7"/></g>
       <g>
         ${[[54, 308], [84, 310], [116, 310], [146, 308]].map(([x, y]) => `<path class="drip" d="M${x} ${y}q-5 7-5 10a5 5 0 0 0 10 0q0-3-5-10z"/>`).join("")}
@@ -104,6 +110,10 @@
     /** Whether the doll is soaked by rain. */
     get wet() { return this.hasAttribute("wet"); }
     set wet(value) { this.toggleAttribute("wet", Boolean(value)); }
+
+    /** Whether snow is piling up on the doll's head. */
+    get snowy() { return this.hasAttribute("snowy"); }
+    set snowy(value) { this.toggleAttribute("snowy", Boolean(value)); }
 
     // Calm air barely moves the doll; strong wind swings it wide and fast.
     #swing() {

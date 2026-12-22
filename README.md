@@ -1,6 +1,6 @@
 # teru-teru-bozu
 
-A [teru teru bozu](https://en.wikipedia.org/wiki/Teru_teru_b%C5%8Dzu), the doll hung in Japan to ask for good weather, as a web component. It swings in the wind and gets soaked in the rain.
+A [teru teru bozu](https://en.wikipedia.org/wiki/Teru_teru_b%C5%8Dzu), the doll hung in Japan to ask for good weather, as a web component. It swings in the wind, gets soaked in the rain and collects snow.
 
 **[Try it in your browser](https://gteru.github.io/teru-teru-bozu/)**
 
@@ -29,13 +29,15 @@ Or copy `teru-teru-bozu.js` into your site and point the `src` at your copy:
 |---|---|---|
 | `wind` | `10` | Wind speed in km/h. More wind means a wider, faster swing. From 40 km/h the doll gets dizzy: `> <` eyes and a frown. |
 | `wet` | off | Soaks the doll: the cloth clings and drips. |
+| `snowy` | off | Piles snow up on the doll's head. |
 
-Both are also properties:
+All are also properties:
 
 ```js
 const doll = document.querySelector("teru-teru-bozu");
 doll.wind = 25;
 doll.wet = true;
+doll.snowy = true;
 ```
 
 ## Style
@@ -51,6 +53,7 @@ Set the size with `width` (16rem by default). The string hangs from the top edge
 | `--bozu-wet-ribbon` | `#c23620` |
 | `--bozu-soak` | `.38` (how dark the wet hem gets, 0 to 1) |
 | `--bozu-drop` | `#5f97cb` |
+| `--bozu-snow` | `#f4f9ff` |
 
 ```css
 teru-teru-bozu { width: 10rem; --bozu-ribbon: #2b6be2; }
