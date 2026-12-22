@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>teru-teru-bozu</title>
   <meta name="description" content="A Japanese good-weather doll as a web component.">
-  <script src="https://cdn.jsdelivr.net/gh/GTeru/teru-teru-bozu/teru-teru-bozu.js"></script>
+  <script>
+    // Local file or server: use the working copy. Published: use jsDelivr.
+    const local = ["", "localhost", "127.0.0.1"].includes(location.hostname);
+    const script = document.createElement("script");
+    script.src = (local ? "" : "https://cdn.jsdelivr.net/gh/GTeru/teru-teru-bozu/") + "teru-teru-bozu.js";
+    document.head.append(script);
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; }
     body { min-height: 100svh; background: #93d3f8; color: #10254a; font: 1.125rem/1.5 system-ui, sans-serif; transition: background-color .8s; }
@@ -47,8 +53,11 @@
       $("speed").textContent = doll.wind;
       $("code").textContent = `<script src="https://cdn.jsdelivr.net/gh/GTeru/teru-teru-bozu/teru-teru-bozu.js"><\/script>\n\n<teru-teru-bozu wind="${doll.wind}"${doll.wet ? " wet" : ""}${custom ? `\n  style="--bozu-ribbon: ${color}; --bozu-wet-ribbon: ${color}"` : ""}></teru-teru-bozu>`;
     }
-    addEventListener("input", update);
-    update();
+    // Setting properties before the element is defined would shadow its setters.
+    customElements.whenDefined("teru-teru-bozu").then(() => {
+      addEventListener("input", update);
+      update();
+    });
   </script>
 </body>
 </html>

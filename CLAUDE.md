@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-There is no build, package manager, linter or test suite. `index.html` loads the component from jsDelivr (the `main` branch on GitHub, cached), so it does not show local edits. To check a change to `teru-teru-bozu.js`, temporarily point the demo's `<script src>` at the local file.
+There is no build, package manager, linter or test suite. Open `index.html` directly in a browser to try changes. It loads the local `teru-teru-bozu.js` from `file://` or `localhost`, and the jsDelivr copy (`main` on GitHub, cached) anywhere else.
 
 ## Constraints
 
